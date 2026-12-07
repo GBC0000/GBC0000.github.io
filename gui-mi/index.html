@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>闺蜜塑料指数测试</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#ffe3ee,#ffc2d9);min-height:100vh;color:#3a2b33;display:flex;justify-content:center;padding:20px 14px 40px}
+.wrap{width:100%;max-width:430px}
+.card{background:rgba(255,255,255,.92);border-radius:22px;padding:30px 22px;box-shadow:0 12px 40px rgba(120,60,90,.18);margin-top:26px}
+.badge{display:inline-block;background:#e7548c;color:#fff;font-size:12px;padding:4px 12px;border-radius:999px;letter-spacing:1px}
+h1{font-size:27px;line-height:1.35;margin:16px 0 10px;font-weight:900}
+.sub{font-size:15px;line-height:1.7;color:#7a5f6d}
+.meta{margin-top:14px;font-size:12.5px;color:#a98a99}
+.btn{display:block;width:100%;border:none;cursor:pointer;background:#e7548c;color:#fff;font-size:17px;font-weight:700;padding:15px;border-radius:999px;margin-top:24px;box-shadow:0 8px 20px rgba(150,70,100,.3)}
+.btn:active{transform:scale(.98)}
+.prog{height:8px;background:rgba(255,255,255,.65);border-radius:99px;margin-top:22px;overflow:hidden}
+.prog i{display:block;height:100%;background:#e7548c;border-radius:99px;transition:width .35s}
+.qnum{font-size:13px;color:#a98a99;margin-bottom:8px}
+.qtext{font-size:19px;font-weight:800;line-height:1.55;margin-bottom:18px}
+.opt{display:block;width:100%;text-align:left;background:#fdf3f6;border:2px solid #f3dbe4;color:#4a3440;font-size:15.5px;line-height:1.5;padding:13px 15px;border-radius:14px;margin-bottom:11px;cursor:pointer}
+.opt:active{border-color:#e7548c;background:#ffeef4}
+.hide{display:none}
+.rname{font-size:26px;font-weight:900;line-height:1.4;margin:12px 0 6px}
+.rtag{font-size:15px;color:#e7548c;font-weight:700;margin-bottom:14px}
+.rdesc{font-size:15px;line-height:1.85;color:#5c4550;white-space:pre-line}
+.rtip{margin-top:16px;background:#fdf3f6;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.7;color:#8a6474}
+.foot{text-align:center;font-size:12px;color:rgba(255,255,255,.85);margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="start">
+    <span class="badge">友情体检 · 慎测预警</span>
+    <h1>闺蜜塑料指数测试</h1>
+    <p class="sub">拿你和你那位“最好的朋友”来测：你们是过命的交情，还是朋友圈里的表面营业？凭真实日常作答，结果扎心概不负责。</p>
+    <p class="meta">共 8 道题 · 凭第一直觉选，别想太久哦</p>
+    <button class="btn" onclick="start()">开始测试</button>
+  </div>
+  <div class="hide" id="quiz">
+    <div class="prog"><i id="bar" style="width:0%"></i></div>
+    <div class="card">
+      <div class="qnum" id="qnum"></div>
+      <div class="qtext" id="qtext"></div>
+      <div id="opts"></div>
+    </div>
+  </div>
+  <div class="card hide" id="result">
+    <span class="badge">你的测试结果</span>
+    <div class="rname" id="rname"></div>
+    <div class="rtag" id="rtag"></div>
+    <p class="rdesc" id="rdesc"></p>
+    <div class="rtip" id="rtip"></div>
+    <button class="btn" onclick="location.reload()">再测一次</button>
+  </div>
+  <p class="foot">截图结果发给姐妹，看看你们是不是同一型</p>
+</div>
+<script>
+const DATA={"mode": "points", "questions": [{"q": "你升职加薪，第一时间告诉她，她的反应通常是？", "o": [{"t": "比我还激动，当场约饭庆祝", "s": 0}, {"t": "开心，但会酸一句“你命真好”", "s": 1}, {"t": "淡淡说声恭喜，然后聊起她自己的事", "s": 2}, {"t": "过两天才回我消息", "s": 3}]}, {"q": "你失恋了，半夜哭着给她打电话，她会？", "o": [{"t": "带着吃的直接杀到我家", "s": 0}, {"t": "在电话里陪我一起骂渣男", "s": 1}, {"t": "安慰两句，说她这边还有事", "s": 2}, {"t": "劝我想开点，转头自己发了条朋友圈", "s": 3}]}, {"q": "你们同时看上一件限量款，只剩最后一件，她会？", "o": [{"t": "让给我，自己再想办法", "s": 0}, {"t": "石头剪刀布，输了绝不翻脸", "s": 1}, {"t": "劝我别买，说不适合我", "s": 2}, {"t": "说“你穿更好看”，转头自己下单", "s": 3}]}, {"q": "你跟她一个人吐槽过的秘密，她守得住吗？", "o": [{"t": "烂在肚子里，谁问都不说", "s": 0}, {"t": "偶尔说漏嘴过一次", "s": 1}, {"t": "只跟她对象说，应该……没事吧", "s": 2}, {"t": "下次聚会，当笑话讲出来了", "s": 3}]}, {"q": "你最近手头紧，她知道以后会？", "o": [{"t": "主动问我要不要先周转", "s": 0}, {"t": "请我吃饭，坚决不让我买单", "s": 1}, {"t": "装作不知道这个事", "s": 2}, {"t": "先跟我哭穷，说她比我还惨", "s": 3}]}, {"q": "你发的朋友圈，她通常是？", "o": [{"t": "秒赞，还有走心评论", "s": 0}, {"t": "稳定的点赞之交", "s": 1}, {"t": "从不点赞，但见面什么都知道", "s": 2}, {"t": "只在需要我帮她点赞时出现", "s": 3}]}, {"q": "你剪了个新发型，自己特别满意，她说？", "o": [{"t": "疯狂夸，拉着我拍一百张", "s": 0}, {"t": "说好看，顺便问在哪家剪的", "s": 1}, {"t": "没注意到我换发型了", "s": 2}, {"t": "“还行吧，就是有点显脸大”", "s": 3}]}, {"q": "你要搬家，开口找她帮忙，她会？", "o": [{"t": "卷起袖子就来了", "s": 0}, {"t": "来帮忙，就是全程抱怨", "s": 1}, {"t": "说那天刚好有事，来不了", "s": 2}, {"t": "答应得好好的，当天放鸽子", "s": 3}]}], "results": [{"max": 5, "name": "钻石闺蜜 · 过命交情", "tag": "塑料含量：0%，纯度拉满", "desc": "这种闺蜜是老天爷发的奖：你好她比你还高兴，你难她比你还上头。秘密、钱包、半夜三点的电话，她全都接得住。\n什么都不说了，锁死，钥匙扔海里。", "tip": "珍惜提示：钻石闺蜜也要双向奔赴，记得也做她的钻石。"}, {"max": 11, "name": "玻璃闺蜜 · 真心易碎", "tag": "塑料含量：30%，心是真的", "desc": "你们的感情是真金白银的，只是偶尔有点小玻璃心：她会酸你两句，也会不小心说漏嘴，但大事上从不掉链子。\n闺蜜之间有点小摩擦太正常了，别因为小事凉了真心。", "tip": "珍惜提示：有些话说者无心听者有意，不舒服就直说，别攒着。"}, {"max": 17, "name": "纸糊闺蜜 · 且处且珍惜", "tag": "塑料含量：65%，风一吹就响", "desc": "平时吃吃喝喝挺热闹，但你心里清楚：她对你的好，多少带点“顺便”。你的好消息她不太爱听，你的难处她不太想沾。\n这种关系不必撕破脸，降级成普通朋友，彼此都轻松。", "tip": "自保提示：秘密和软肋，留给经得起考验的人听。"}, {"max": 24, "name": "塑料姐妹花 · 表面营业", "tag": "塑料含量：99%，建议回收", "desc": "合照里亲亲热热，私下里各怀心事。她了解你的动态主要靠朋友圈，出手帮忙全靠档期，夸你的话永远带钩子。\n成年人的友情筛子很贵，别把真心浪费在营业关系上。", "tip": "自保提示：远离让你内耗的关系，把位置留给对的人。"}]};
+let idx=0,score=0,tally={};
+function start(){document.getElementById('start').classList.add('hide');document.getElementById('quiz').classList.remove('hide');show();}
+function show(){
+  const q=DATA.questions[idx];
+  document.getElementById('bar').style.width=(idx/DATA.questions.length*100)+'%';
+  document.getElementById('qnum').textContent='第 '+(idx+1)+' / '+DATA.questions.length+' 题';
+  document.getElementById('qtext').textContent=q.q;
+  const box=document.getElementById('opts');box.innerHTML='';
+  q.o.forEach(function(o){
+    const b=document.createElement('button');b.className='opt';b.textContent=o.t;
+    b.onclick=function(){pick(o);};box.appendChild(b);
+  });
+}
+function pick(o){
+  if(DATA.mode==='points'){score+=o.s;}else{tally[o.s]=(tally[o.s]||0)+1;}
+  idx++;
+  if(idx<DATA.questions.length){show();}else{finish();}
+}
+function finish(){
+  document.getElementById('quiz').classList.add('hide');
+  let r;
+  if(DATA.mode==='points'){r=DATA.results.find(function(x){return score<=x.max;})||DATA.results[DATA.results.length-1];}
+  else{let best=null,bn=-1;for(const k in tally){if(tally[k]>bn){bn=tally[k];best=k;}}r=DATA.results[best];}
+  document.getElementById('rname').textContent=r.name;
+  document.getElementById('rtag').textContent=r.tag;
+  document.getElementById('rdesc').textContent=r.desc;
+  document.getElementById('rtip').textContent=r.tip;
+  document.getElementById('result').classList.remove('hide');
+}
+</script>
+</body>
+</html>

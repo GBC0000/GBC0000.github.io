@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>女主人设测试</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#ffe0e6,#f3b8d8);min-height:100vh;color:#3a2b33;display:flex;justify-content:center;padding:20px 14px 40px}
+.wrap{width:100%;max-width:430px}
+.card{background:rgba(255,255,255,.92);border-radius:22px;padding:30px 22px;box-shadow:0 12px 40px rgba(120,60,90,.18);margin-top:26px}
+.badge{display:inline-block;background:#b83a6e;color:#fff;font-size:12px;padding:4px 12px;border-radius:999px;letter-spacing:1px}
+h1{font-size:27px;line-height:1.35;margin:16px 0 10px;font-weight:900}
+.sub{font-size:15px;line-height:1.7;color:#7a5f6d}
+.meta{margin-top:14px;font-size:12.5px;color:#a98a99}
+.btn{display:block;width:100%;border:none;cursor:pointer;background:#b83a6e;color:#fff;font-size:17px;font-weight:700;padding:15px;border-radius:999px;margin-top:24px;box-shadow:0 8px 20px rgba(150,70,100,.3)}
+.btn:active{transform:scale(.98)}
+.prog{height:8px;background:rgba(255,255,255,.65);border-radius:99px;margin-top:22px;overflow:hidden}
+.prog i{display:block;height:100%;background:#b83a6e;border-radius:99px;transition:width .35s}
+.qnum{font-size:13px;color:#a98a99;margin-bottom:8px}
+.qtext{font-size:19px;font-weight:800;line-height:1.55;margin-bottom:18px}
+.opt{display:block;width:100%;text-align:left;background:#fdf3f6;border:2px solid #f3dbe4;color:#4a3440;font-size:15.5px;line-height:1.5;padding:13px 15px;border-radius:14px;margin-bottom:11px;cursor:pointer}
+.opt:active{border-color:#b83a6e;background:#ffeef4}
+.hide{display:none}
+.rname{font-size:26px;font-weight:900;line-height:1.4;margin:12px 0 6px}
+.rtag{font-size:15px;color:#b83a6e;font-weight:700;margin-bottom:14px}
+.rdesc{font-size:15px;line-height:1.85;color:#5c4550;white-space:pre-line}
+.rtip{margin-top:16px;background:#fdf3f6;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.7;color:#8a6474}
+.foot{text-align:center;font-size:12px;color:rgba(255,255,255,.85);margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="start">
+    <span class="badge">人设定位 · 你是哪种女主</span>
+    <h1>女主人设测试</h1>
+    <p class="sub">如果人生是一部剧，你会是哪种女主？爽文大女主、清醒独立姐，还是治愈小太阳——8 道题，测出你的本命人设。</p>
+    <p class="meta">共 8 道题 · 凭第一直觉选，别想太久哦</p>
+    <button class="btn" onclick="start()">开始测试</button>
+  </div>
+  <div class="hide" id="quiz">
+    <div class="prog"><i id="bar" style="width:0%"></i></div>
+    <div class="card">
+      <div class="qnum" id="qnum"></div>
+      <div class="qtext" id="qtext"></div>
+      <div id="opts"></div>
+    </div>
+  </div>
+  <div class="card hide" id="result">
+    <span class="badge">你的测试结果</span>
+    <div class="rname" id="rname"></div>
+    <div class="rtag" id="rtag"></div>
+    <p class="rdesc" id="rdesc"></p>
+    <div class="rtip" id="rtip"></div>
+    <button class="btn" onclick="location.reload()">再测一次</button>
+  </div>
+  <p class="foot">截图结果发给姐妹，看看你们是不是同一型</p>
+</div>
+<script>
+const DATA={"mode": "tally", "questions": [{"q": "被人当众阴阳怪气，你会？", "o": [{"t": "当场笑着怼回去", "s": "sha"}, {"t": "不接招，走自己的路", "s": "jie"}, {"t": "先记下，日后用实力说话", "s": "da"}, {"t": "懒得理，气场直接压过去", "s": "mi"}]}, {"q": "人生低谷期，你靠什么翻盘？", "o": [{"t": "连夜复盘，列计划执行", "s": "da"}, {"t": "独处充电，谁也不见", "s": "mi"}, {"t": "约朋友吃顿好的，再战", "s": "tian"}, {"t": "换个环境，重新开始", "s": "sha"}]}, {"q": "朋友眼中的你，更像哪一种？", "o": [{"t": "靠谱的大姐大", "s": "jie"}, {"t": "快乐源泉开心果", "s": "tian"}, {"t": "说走就走的狠人", "s": "sha"}, {"t": "猜不透的神秘人", "s": "mi"}]}, {"q": "对待感情，你的态度是？", "o": [{"t": "宁缺毋滥，先搞事业", "s": "da"}, {"t": "合则来，不合则散", "s": "jie"}, {"t": "相信真爱只是迟到", "s": "tian"}, {"t": "爱过不后悔，转身就走", "s": "sha"}]}, {"q": "你的理想周末是哪种打开方式？", "o": [{"t": "学新技能，给自己投资", "s": "da"}, {"t": "睡到自然醒，晒晒太阳", "s": "tian"}, {"t": "一个人看展、喝咖啡", "s": "mi"}, {"t": "约朋友去户外撒野", "s": "sha"}]}, {"q": "被夸漂亮，你最希望下一句是？", "o": [{"t": "“而且能力超强”", "s": "da"}, {"t": "“气质太绝了”", "s": "mi"}, {"t": "“跟你待着好舒服”", "s": "tian"}, {"t": "“一看就不好惹”", "s": "sha"}]}, {"q": "遇到不公平的事，你会？", "o": [{"t": "收集证据，正面刚", "s": "da"}, {"t": "冷静谈判，争取权益", "s": "jie"}, {"t": "表面算了，暗地里布局", "s": "mi"}, {"t": "直接掀桌，不忍了", "s": "sha"}]}, {"q": "你的人生信条更接近哪句？", "o": [{"t": "靠自己，最稳", "s": "jie"}, {"t": "人间值得，慢慢来", "s": "tian"}, {"t": "我的人生我做主", "s": "da"}, {"t": "来去自由，不将就", "s": "sha"}]}], "results": {"da": {"name": "爽文大女主", "tag": "自带 BGM 出场，逆风翻盘是日常", "desc": "你的人生信条是“我的人生我做主”：不依附、不将就，低谷期不哭唧唧，连夜列计划翻盘。\n别人等着被拯救，你直接自己改剧本。", "tip": "女主台词：“我想要的，我自己挣。”"}, "jie": {"name": "清醒独立姐", "tag": "人间清醒，不恋爱脑也不内耗", "desc": "你最大的魅力是清醒：感情合则来不合则散，工作靠自己最稳。朋友有事先找你，因为你永远是那个最靠谱的定海神针。\n你的底气，从来不是谁给的。", "tip": "女主台词：“清醒，是成年人最顶级的性感。”"}, "tian": {"name": "治愈小太阳", "tag": "自带暖光，谁靠近都舒服", "desc": "你是朋友圈的快乐源泉：低谷了吃顿好的就能满血，相信真爱只是迟到。和你在一起的人，运气都会变好。\n别小看温柔，它是最难修炼的超能力。", "tip": "女主台词：“日子甜不甜，我说了算。”"}, "sha": {"name": "飒爽侠女", "tag": "来去如风，爱恨都干脆", "desc": "你做事就四个字：痛快淋漓。被阴阳当场怼回去，爱错了转身就走，从不拖泥带水。\n你的飒不是装出来的，是骨子里的自由。", "tip": "女主台词：“我的江湖，不留遗憾。”"}, "mi": {"name": "疏离感美人", "tag": "神秘留白，越猜不透越上头", "desc": "你不热闹、不讨好，气场自带距离感。别人还在营业人设，你已经靠“留白”赢了。\n你的魅力是慢释放的：越了解，越上头。", "tip": "女主台词：“不必懂我，懂的人自然懂。”"}}};
+let idx=0,score=0,tally={};
+function start(){document.getElementById('start').classList.add('hide');document.getElementById('quiz').classList.remove('hide');show();}
+function show(){
+  const q=DATA.questions[idx];
+  document.getElementById('bar').style.width=(idx/DATA.questions.length*100)+'%';
+  document.getElementById('qnum').textContent='第 '+(idx+1)+' / '+DATA.questions.length+' 题';
+  document.getElementById('qtext').textContent=q.q;
+  const box=document.getElementById('opts');box.innerHTML='';
+  q.o.forEach(function(o){
+    const b=document.createElement('button');b.className='opt';b.textContent=o.t;
+    b.onclick=function(){pick(o);};box.appendChild(b);
+  });
+}
+function pick(o){
+  if(DATA.mode==='points'){score+=o.s;}else{tally[o.s]=(tally[o.s]||0)+1;}
+  idx++;
+  if(idx<DATA.questions.length){show();}else{finish();}
+}
+function finish(){
+  document.getElementById('quiz').classList.add('hide');
+  let r;
+  if(DATA.mode==='points'){r=DATA.results.find(function(x){return score<=x.max;})||DATA.results[DATA.results.length-1];}
+  else{let best=null,bn=-1;for(const k in tally){if(tally[k]>bn){bn=tally[k];best=k;}}r=DATA.results[best];}
+  document.getElementById('rname').textContent=r.name;
+  document.getElementById('rtag').textContent=r.tag;
+  document.getElementById('rdesc').textContent=r.desc;
+  document.getElementById('rtip').textContent=r.tip;
+  document.getElementById('result').classList.remove('hide');
+}
+</script>
+</body>
+</html>

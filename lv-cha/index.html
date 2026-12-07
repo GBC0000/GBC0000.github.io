@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>绿茶雷达测试</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#d9f2e2,#a8dcc0);min-height:100vh;color:#3a2b33;display:flex;justify-content:center;padding:20px 14px 40px}
+.wrap{width:100%;max-width:430px}
+.card{background:rgba(255,255,255,.92);border-radius:22px;padding:30px 22px;box-shadow:0 12px 40px rgba(120,60,90,.18);margin-top:26px}
+.badge{display:inline-block;background:#3d9970;color:#fff;font-size:12px;padding:4px 12px;border-radius:999px;letter-spacing:1px}
+h1{font-size:27px;line-height:1.35;margin:16px 0 10px;font-weight:900}
+.sub{font-size:15px;line-height:1.7;color:#7a5f6d}
+.meta{margin-top:14px;font-size:12.5px;color:#a98a99}
+.btn{display:block;width:100%;border:none;cursor:pointer;background:#3d9970;color:#fff;font-size:17px;font-weight:700;padding:15px;border-radius:999px;margin-top:24px;box-shadow:0 8px 20px rgba(150,70,100,.3)}
+.btn:active{transform:scale(.98)}
+.prog{height:8px;background:rgba(255,255,255,.65);border-radius:99px;margin-top:22px;overflow:hidden}
+.prog i{display:block;height:100%;background:#3d9970;border-radius:99px;transition:width .35s}
+.qnum{font-size:13px;color:#a98a99;margin-bottom:8px}
+.qtext{font-size:19px;font-weight:800;line-height:1.55;margin-bottom:18px}
+.opt{display:block;width:100%;text-align:left;background:#fdf3f6;border:2px solid #f3dbe4;color:#4a3440;font-size:15.5px;line-height:1.5;padding:13px 15px;border-radius:14px;margin-bottom:11px;cursor:pointer}
+.opt:active{border-color:#3d9970;background:#ffeef4}
+.hide{display:none}
+.rname{font-size:26px;font-weight:900;line-height:1.4;margin:12px 0 6px}
+.rtag{font-size:15px;color:#3d9970;font-weight:700;margin-bottom:14px}
+.rdesc{font-size:15px;line-height:1.85;color:#5c4550;white-space:pre-line}
+.rtip{margin-top:16px;background:#fdf3f6;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.7;color:#8a6474}
+.foot{text-align:center;font-size:12px;color:rgba(255,255,255,.85);margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="start">
+    <span class="badge">识茶段位 · 趣味测试</span>
+    <h1>绿茶雷达测试</h1>
+    <p class="sub">同样一句话，有人听的是字面意思，有人已经听完三层潜台词。测测你的雷达是什么段位——被茶过的人，雷达都是练出来的。</p>
+    <p class="meta">共 8 道题 · 凭第一直觉选，别想太久哦</p>
+    <button class="btn" onclick="start()">开始测试</button>
+  </div>
+  <div class="hide" id="quiz">
+    <div class="prog"><i id="bar" style="width:0%"></i></div>
+    <div class="card">
+      <div class="qnum" id="qnum"></div>
+      <div class="qtext" id="qtext"></div>
+      <div id="opts"></div>
+    </div>
+  </div>
+  <div class="card hide" id="result">
+    <span class="badge">你的测试结果</span>
+    <div class="rname" id="rname"></div>
+    <div class="rtag" id="rtag"></div>
+    <p class="rdesc" id="rdesc"></p>
+    <div class="rtip" id="rtip"></div>
+    <button class="btn" onclick="location.reload()">再测一次</button>
+  </div>
+  <p class="foot">截图结果发给姐妹，看看你们是不是同一型</p>
+</div>
+<script>
+const DATA={"mode": "points", "questions": [{"q": "同事当着领导的面对你说：“姐姐你好厉害，不像我，什么都做不好。”你第一反应是？", "o": [{"t": "她在夸我，开心收下", "s": 0}, {"t": "有点怪，但说不上来哪怪", "s": 1}, {"t": "先笑笑，看她接下来要干嘛", "s": 2}, {"t": "听懂了：抬我、踩自己、顺便卖惨，三件套", "s": 3}]}, {"q": "闺蜜的男朋友单独加你，说“她最近心情不好，你帮我劝劝”，你会？", "o": [{"t": "热心帮忙，闺蜜的事就是我的事", "s": 0}, {"t": "觉得不太对，但不好意思拒绝", "s": 1}, {"t": "已读不回，装没看见", "s": 2}, {"t": "截图发给闺蜜，让她自己处理", "s": 3}]}, {"q": "有人在群里发精修自拍：“我是不是太胖了，你们别安慰我。”你觉得她想要什么？", "o": [{"t": "真焦虑了，赶紧夸她瘦", "s": 0}, {"t": "跟着大家一起夸就对了", "s": 1}, {"t": "潜水围观，不接这个话", "s": 2}, {"t": "这是求夸局，谁认真安慰谁输", "s": 3}]}, {"q": "刚认识不久的人跟你说：“我只跟你一个人讲，你别告诉别人哦。”你？", "o": [{"t": "好感动，一定守口如瓶", "s": 0}, {"t": "听完就忘，不往心里去", "s": 1}, {"t": "听一半留一半，不全信", "s": 2}, {"t": "心想：这话她大概对八个人都说过", "s": 3}]}, {"q": "男生对你说：“你跟别的女生不一样，你特别懂我。”你？", "o": [{"t": "心里小鹿乱撞，我是特别的", "s": 0}, {"t": "有点开心，又有点说不出的怪", "s": 2}, {"t": "礼貌微笑，不接这个茬", "s": 1}, {"t": "警报响了：这话他至少说过八百遍", "s": 3}]}, {"q": "同事把锅甩给你，还在旁边说：“都怪我没提醒你，你别生气。”你？", "o": [{"t": "自责，确实是我没做好", "s": 0}, {"t": "先忍下来，秋后再说", "s": 1}, {"t": "越想越不对劲，回去翻记录", "s": 2}, {"t": "当场理清时间线，谁的锅一目了然", "s": 3}]}, {"q": "朋友圈有人发：“生病了一个人去医院，坚强点吧。”还带了定位。你？", "o": [{"t": "好心疼，赶紧留言慰问", "s": 0}, {"t": "点个赞表示关心", "s": 1}, {"t": "看看共同好友都是怎么回的", "s": 2}, {"t": "真难受的人，一般没空摆拍发圈", "s": 3}]}, {"q": "暧昧对象说：“我前女友特别作，不像你，这么懂事。”你？", "o": [{"t": "觉得自己被认可了", "s": 0}, {"t": "开心，但隐隐有点不安", "s": 1}, {"t": "转移话题，不评价他前任", "s": 2}, {"t": "懂了：拉踩前任来抬我，下一个被踩的就是我", "s": 3}]}], "results": [{"max": 6, "name": "青铜雷达 · 天真本真型", "tag": "别人说什么，你就信什么", "desc": "你的世界很简单：夸你就是夸你，卖惨就是真惨。这不是傻，是你待人真诚，所以默认别人也真诚。\n只是要提醒你一句：不是所有笑脸都是善意，留三分清醒，不吃亏。", "tip": "防茶小贴士：听话别只听表面，想想“她说这句话，想要我做什么反应”。"}, {"max": 12, "name": "白银雷达 · 后知后觉型", "tag": "当场没反应过来，回家越想越不对", "desc": "你的雷达是延时款的：现场笑呵呵，深夜躺床上突然坐起来——“等等，她那话是不是在点我？！”\n吃过几次亏之后，你的雷达正在快速升级中。", "tip": "防茶小贴士：当场觉得不舒服，先别急着回应，拖一拖，茶味自己会散出来。"}, {"max": 18, "name": "黄金雷达 · 火眼金睛型", "tag": "茶香刚飘出来，你已经闻到了", "desc": "阴阳怪气、拉踩卖惨、以退为进——这些小把戏在你这儿基本一眼看穿。你不拆穿不是因为怂，是觉得没必要，笑笑就过去了。\n和你做朋友的人很安心，因为你分得清真心和演技。", "tip": "防茶小贴士：看穿不说穿是修养，但触到你的底线时，该亮雷达就亮。"}, {"max": 24, "name": "王者雷达 · 反茶大师", "tag": "茶艺在你面前，属于班门弄斧", "desc": "你的雷达是军用级的：对方话音未落，你已经把她的动机、剧本和下一步都推演完了。更难得的是你还能四两拨千斤，一句话让对方自己收场。\n姐妹们的安全感，有一半是你给的。", "tip": "大师箴言：最高级的反茶，是让她知道你知道了，又挑不出你的错。"}]};
+let idx=0,score=0,tally={};
+function start(){document.getElementById('start').classList.add('hide');document.getElementById('quiz').classList.remove('hide');show();}
+function show(){
+  const q=DATA.questions[idx];
+  document.getElementById('bar').style.width=(idx/DATA.questions.length*100)+'%';
+  document.getElementById('qnum').textContent='第 '+(idx+1)+' / '+DATA.questions.length+' 题';
+  document.getElementById('qtext').textContent=q.q;
+  const box=document.getElementById('opts');box.innerHTML='';
+  q.o.forEach(function(o){
+    const b=document.createElement('button');b.className='opt';b.textContent=o.t;
+    b.onclick=function(){pick(o);};box.appendChild(b);
+  });
+}
+function pick(o){
+  if(DATA.mode==='points'){score+=o.s;}else{tally[o.s]=(tally[o.s]||0)+1;}
+  idx++;
+  if(idx<DATA.questions.length){show();}else{finish();}
+}
+function finish(){
+  document.getElementById('quiz').classList.add('hide');
+  let r;
+  if(DATA.mode==='points'){r=DATA.results.find(function(x){return score<=x.max;})||DATA.results[DATA.results.length-1];}
+  else{let best=null,bn=-1;for(const k in tally){if(tally[k]>bn){bn=tally[k];best=k;}}r=DATA.results[best];}
+  document.getElementById('rname').textContent=r.name;
+  document.getElementById('rtag').textContent=r.tag;
+  document.getElementById('rdesc').textContent=r.desc;
+  document.getElementById('rtip').textContent=r.tip;
+  document.getElementById('result').classList.remove('hide');
+}
+</script>
+</body>
+</html>

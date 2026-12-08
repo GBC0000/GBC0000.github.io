@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>吵架第一反应恋爱人格测试</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#ffe4e0,#ffc4c9);min-height:100vh;color:#3a2b33;display:flex;justify-content:center;padding:20px 14px 40px}
+.wrap{width:100%;max-width:430px}
+.card{background:rgba(255,255,255,.92);border-radius:22px;padding:30px 22px;box-shadow:0 12px 40px rgba(120,60,90,.18);margin-top:26px}
+.badge{display:inline-block;background:#d6455a;color:#fff;font-size:12px;padding:4px 12px;border-radius:999px;letter-spacing:1px}
+h1{font-size:27px;line-height:1.35;margin:16px 0 10px;font-weight:900}
+.sub{font-size:15px;line-height:1.7;color:#7a5f6d}
+.meta{margin-top:14px;font-size:12.5px;color:#a98a99}
+.btn{display:block;width:100%;border:none;cursor:pointer;background:#d6455a;color:#fff;font-size:17px;font-weight:700;padding:15px;border-radius:999px;margin-top:24px;box-shadow:0 8px 20px rgba(150,70,100,.3)}
+.btn:active{transform:scale(.98)}
+.prog{height:8px;background:rgba(255,255,255,.65);border-radius:99px;margin-top:22px;overflow:hidden}
+.prog i{display:block;height:100%;background:#d6455a;border-radius:99px;transition:width .35s}
+.qnum{font-size:13px;color:#a98a99;margin-bottom:8px}
+.qtext{font-size:19px;font-weight:800;line-height:1.55;margin-bottom:18px}
+.opt{display:block;width:100%;text-align:left;background:#fdf3f6;border:2px solid #f3dbe4;color:#4a3440;font-size:15.5px;line-height:1.5;padding:13px 15px;border-radius:14px;margin-bottom:11px;cursor:pointer}
+.opt:active{border-color:#d6455a;background:#ffeef4}
+.hide{display:none}
+.rname{font-size:26px;font-weight:900;line-height:1.4;margin:12px 0 6px}
+.rtag{font-size:15px;color:#d6455a;font-weight:700;margin-bottom:14px}
+.rdesc{font-size:15px;line-height:1.85;color:#5c4550;white-space:pre-line}
+.rtip{margin-top:16px;background:#fdf3f6;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.7;color:#8a6474}
+.foot{text-align:center;font-size:12px;color:rgba(255,255,255,.85);margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="start">
+    <span class="badge">恋爱人格 · 吵架体检</span>
+    <h1>吵架第一反应恋爱人格测试</h1>
+    <p class="sub">吵架最能看出一个人的恋爱底色：有人先冷战，有人先认错，有人边哭边讲道理。5道题，测测你一吵架就暴露的恋爱人格。</p>
+    <p class="meta">共 5 道题 · 凭第一直觉选，别想太久哦</p>
+    <button class="btn" onclick="start()">开始测试</button>
+  </div>
+  <div class="hide" id="quiz">
+    <div class="prog"><i id="bar" style="width:0%"></i></div>
+    <div class="card">
+      <div class="qnum" id="qnum"></div>
+      <div class="qtext" id="qtext"></div>
+      <div id="opts"></div>
+    </div>
+  </div>
+  <div class="card hide" id="result">
+    <span class="badge">你的测试结果</span>
+    <div class="rname" id="rname"></div>
+    <div class="rtag" id="rtag"></div>
+    <p class="rdesc" id="rdesc"></p>
+    <div class="rtip" id="rtip"></div>
+    <button class="btn" onclick="location.reload()">再测一次</button>
+  </div>
+  <p class="foot">娱乐自测，不构成专业心理诊断</p>
+</div>
+<script>
+const DATA={"mode": "tally", "questions": [{"q": "刚吵完架，他发来一句“在吗”，你第一反应是？", "o": [{"t": "不回，先晾他一会儿再说", "s": "leng"}, {"t": "回个“在”，然后把道理一条条列出来", "s": "li"}, {"t": "秒回“在的”，先把人哄回来再说", "s": "ren"}, {"t": "回“干嘛？！”带着气，边打字边掉眼泪", "s": "qing"}]}, {"q": "吵架的时候，你最常说的一句话是？", "o": [{"t": "“你先冷静一下吧，我不想说了”", "s": "leng"}, {"t": "“你先听我说完，事情不是这样的”", "s": "li"}, {"t": "“对不起，都是我的错，别生气了”", "s": "ren"}, {"t": "“你根本就不懂我！”", "s": "qing"}]}, {"q": "吵完架冷静下来，你通常会？", "o": [{"t": "等他先来找我，我绝不先低头", "s": "leng"}, {"t": "复盘整场吵架，列出谁对谁错", "s": "li"}, {"t": "主动发消息缓和，面子哪有感情重要", "s": "ren"}, {"t": "后悔刚才说重了，翻来覆去睡不着", "s": "qing"}]}, {"q": "他吵架时翻旧账，你会？", "o": [{"t": "直接不接话，转身去做自己的事", "s": "leng"}, {"t": "一件一件对质，旧账也要算清楚", "s": "li"}, {"t": "“好啦好啦，以前的事别提了”先灭火", "s": "ren"}, {"t": "越听越委屈，当场哭出来", "s": "qing"}]}, {"q": "你觉得吵架之后，什么最重要？", "o": [{"t": "各自冷静，想明白了再谈", "s": "leng"}, {"t": "把问题讲清楚，下次别再犯", "s": "li"}, {"t": "感情别伤着，先和好再说", "s": "ren"}, {"t": "他得知道我有多难过", "s": "qing"}]}], "results": {"leng": {"name": "冷战型", "tag": "先关机，再开机", "desc": "你吵架的第一反应是按下暂停键：不回消息、不接电话，先把情绪晾在一边。不是不在乎，是你知道带着气说话只会更伤人。冷静下来之后，你反而能把问题想得最清楚。", "tip": "冷静是优点，但别让对方在等待里胡思乱想——冷静前先说一句“我需要一点时间”。"}, "li": {"name": "讲道理型", "tag": "吵归吵，道理要讲清", "desc": "你吵架像在开辩论会：逻辑清晰、条理分明，吵完了还要复盘总结。对方常常吵不过你，但也最服你。只是有时候，感情里赢了道理，却输了温度。", "tip": "道理讲完了，记得补一句“我是心疼你才跟你吵”，效果翻倍。"}, "ren": {"name": "先认错型", "tag": "先哄好，再谈对错", "desc": "你是感情里的灭火器：吵架先低头，先哄人，先把关系保住。对你来说，对错没有感情重要。只是委屈攒多了也会累，偶尔也让对方先低一次头。", "tip": "先认错不是认输，但别总是一个人认错——好的感情是轮流低头。"}, "qing": {"name": "情绪上头型", "tag": "先发泄，再后悔", "desc": "你吵架全凭真心：气上来了什么都敢说，哭完了又什么都后悔。你不是不讲理，是情绪跑得比理智快。好在你的气来得快去得也快，吵完第二天又能笑嘻嘻。", "tip": "下次气上头的时候，先深呼吸数到十——话还是那些话，语气软三分。"}}};
+let idx=0,score=0,tally={};
+function start(){document.getElementById('start').classList.add('hide');document.getElementById('quiz').classList.remove('hide');show();}
+function show(){
+  const q=DATA.questions[idx];
+  document.getElementById('bar').style.width=(idx/DATA.questions.length*100)+'%';
+  document.getElementById('qnum').textContent='第 '+(idx+1)+' / '+DATA.questions.length+' 题';
+  document.getElementById('qtext').textContent=q.q;
+  const box=document.getElementById('opts');box.innerHTML='';
+  q.o.forEach(function(o){
+    const b=document.createElement('button');b.className='opt';b.textContent=o.t;
+    b.onclick=function(){pick(o);};box.appendChild(b);
+  });
+}
+function pick(o){
+  if(DATA.mode==='points'){score+=o.s;}else{tally[o.s]=(tally[o.s]||0)+1;}
+  idx++;
+  if(idx<DATA.questions.length){show();}else{finish();}
+}
+function finish(){
+  document.getElementById('quiz').classList.add('hide');
+  let r;
+  if(DATA.mode==='points'){r=DATA.results.find(function(x){return score<=x.max;})||DATA.results[DATA.results.length-1];}
+  else{let best=null,bn=-1;for(const k in tally){if(tally[k]>bn){bn=tally[k];best=k;}}r=DATA.results[best];}
+  document.getElementById('rname').textContent=r.name;
+  document.getElementById('rtag').textContent=r.tag;
+  document.getElementById('rdesc').textContent=r.desc;
+  document.getElementById('rtip').textContent=r.tip;
+  document.getElementById('result').classList.remove('hide');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>社交面具测试</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#e3ecff,#c3d4ff);min-height:100vh;color:#3a2b33;display:flex;justify-content:center;padding:20px 14px 40px}
+.wrap{width:100%;max-width:430px}
+.card{background:rgba(255,255,255,.92);border-radius:22px;padding:30px 22px;box-shadow:0 12px 40px rgba(120,60,90,.18);margin-top:26px}
+.badge{display:inline-block;background:#4a6fd0;color:#fff;font-size:12px;padding:4px 12px;border-radius:999px;letter-spacing:1px}
+h1{font-size:27px;line-height:1.35;margin:16px 0 10px;font-weight:900}
+.sub{font-size:15px;line-height:1.7;color:#7a5f6d}
+.meta{margin-top:14px;font-size:12.5px;color:#a98a99}
+.btn{display:block;width:100%;border:none;cursor:pointer;background:#4a6fd0;color:#fff;font-size:17px;font-weight:700;padding:15px;border-radius:999px;margin-top:24px;box-shadow:0 8px 20px rgba(150,70,100,.3)}
+.btn:active{transform:scale(.98)}
+.prog{height:8px;background:rgba(255,255,255,.65);border-radius:99px;margin-top:22px;overflow:hidden}
+.prog i{display:block;height:100%;background:#4a6fd0;border-radius:99px;transition:width .35s}
+.qnum{font-size:13px;color:#a98a99;margin-bottom:8px}
+.qtext{font-size:19px;font-weight:800;line-height:1.55;margin-bottom:18px}
+.opt{display:block;width:100%;text-align:left;background:#fdf3f6;border:2px solid #f3dbe4;color:#4a3440;font-size:15.5px;line-height:1.5;padding:13px 15px;border-radius:14px;margin-bottom:11px;cursor:pointer}
+.opt:active{border-color:#4a6fd0;background:#ffeef4}
+.hide{display:none}
+.rname{font-size:26px;font-weight:900;line-height:1.4;margin:12px 0 6px}
+.rtag{font-size:15px;color:#4a6fd0;font-weight:700;margin-bottom:14px}
+.rdesc{font-size:15px;line-height:1.85;color:#5c4550;white-space:pre-line}
+.rtip{margin-top:16px;background:#fdf3f6;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.7;color:#8a6474}
+.foot{text-align:center;font-size:12px;color:rgba(255,255,255,.85);margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="start">
+    <span class="badge">人际观察 · 你有几副面孔</span>
+    <h1>社交面具测试</h1>
+    <p class="sub">工作群里一个你，闺蜜面前一个你，回家之后又一个你。5道题，测测你在不同人面前戴了几张面具，哪一张才是真的你。</p>
+    <p class="meta">共 5 道题 · 凭第一直觉选，别想太久哦</p>
+    <button class="btn" onclick="start()">开始测试</button>
+  </div>
+  <div class="hide" id="quiz">
+    <div class="prog"><i id="bar" style="width:0%"></i></div>
+    <div class="card">
+      <div class="qnum" id="qnum"></div>
+      <div class="qtext" id="qtext"></div>
+      <div id="opts"></div>
+    </div>
+  </div>
+  <div class="card hide" id="result">
+    <span class="badge">你的测试结果</span>
+    <div class="rname" id="rname"></div>
+    <div class="rtag" id="rtag"></div>
+    <p class="rdesc" id="rdesc"></p>
+    <div class="rtip" id="rtip"></div>
+    <button class="btn" onclick="location.reload()">再测一次</button>
+  </div>
+  <p class="foot">娱乐自测，不构成专业心理诊断</p>
+</div>
+<script>
+const DATA={"mode": "tally", "questions": [{"q": "刚认识的人夸你“看着就很好相处”，你心里想？", "o": [{"t": "确实，我本来就这样", "s": "zhen"}, {"t": "谢谢，我只是习惯了先对人好", "s": "wen"}, {"t": "呵呵，你看到的只是我想让你看到的", "s": "gao"}, {"t": "那当然，社交场合我从不掉链子", "s": "huo"}]}, {"q": "在工作群里，你的画风通常是？", "o": [{"t": "有一说一，该说就说", "s": "zhen"}, {"t": "积极回应，表情包从不缺席", "s": "wen"}, {"t": "潜水围观，只在必要时出现", "s": "gao"}, {"t": "活跃气氛，冷场了我就上", "s": "huo"}]}, {"q": "一个人独处的时候，你最常做的事是？", "o": [{"t": "和平时差不多，该干嘛干嘛", "s": "zhen"}, {"t": "终于能卸下笑容，发会儿呆", "s": "wen"}, {"t": "享受安静，一个人比一群人舒服", "s": "gao"}, {"t": "反而有点无聊，想找人聊天", "s": "huo"}]}, {"q": "朋友说“你私下和人前完全不一样”，你会？", "o": [{"t": "不可能吧，我一直都这样啊", "s": "zhen"}, {"t": "害羞地笑：被发现了", "s": "wen"}, {"t": "心里一惊：我的面具掉了？", "s": "gao"}, {"t": "大方承认：人前营业，人后才是我", "s": "huo"}]}, {"q": "如果可以选，你希望别人记住你哪一面？", "o": [{"t": "真实的我，不装的那一面", "s": "zhen"}, {"t": "温柔好相处的那一面", "s": "wen"}, {"t": "有距离感、不好惹的那一面", "s": "gao"}, {"t": "有趣、走到哪都受欢迎的那一面", "s": "huo"}]}], "results": {"zhen": {"name": "透明人", "tag": "面具？那是什么", "desc": "你在谁面前都差不多一个样：开心就笑，不爽就写在脸上。别人眼里的你没什么反差，因为你根本懒得演。这种真实特别珍贵，靠近你的人都觉得轻松。", "tip": "真实是你的超能力，但偶尔的客套不是虚伪，是给彼此留一点余地。"}, "wen": {"name": "温柔营业型", "tag": "笑容是我的工作服", "desc": "你对谁都温温柔柔、有求必应，朋友圈里的你永远情绪稳定。只有你自己知道，这份温柔有一半是练出来的——先照顾别人的感受，再处理自己的情绪。", "tip": "温柔不是义务，累了就把面具摘下来歇一会儿，真正爱你的人不会跑。"}, "gao": {"name": "高冷防护型", "tag": "冷淡是我的保护色", "desc": "你在陌生人面前自带结界：话不多、笑得少，看起来不好接近。其实你只是慢热，熟了之后才发现你是个话痨加暖炉。你的面具不是装，是给自己留的安全距离。", "tip": "高冷没什么不好，但遇到对的人，记得把门开一条缝。"}, "huo": {"name": "社交达人型", "tag": "在哪都是全场焦点", "desc": "你是天生的气氛组：冷场你来救，尴尬你来圆，谁跟你待在一起都开心。只是热闹散场之后，你偶尔也会想：有没有人见过我安静的样子？", "tip": "会热场是天赋，但别忘了给自己留一个不用营业的角落。"}}};
+let idx=0,score=0,tally={};
+function start(){document.getElementById('start').classList.add('hide');document.getElementById('quiz').classList.remove('hide');show();}
+function show(){
+  const q=DATA.questions[idx];
+  document.getElementById('bar').style.width=(idx/DATA.questions.length*100)+'%';
+  document.getElementById('qnum').textContent='第 '+(idx+1)+' / '+DATA.questions.length+' 题';
+  document.getElementById('qtext').textContent=q.q;
+  const box=document.getElementById('opts');box.innerHTML='';
+  q.o.forEach(function(o){
+    const b=document.createElement('button');b.className='opt';b.textContent=o.t;
+    b.onclick=function(){pick(o);};box.appendChild(b);
+  });
+}
+function pick(o){
+  if(DATA.mode==='points'){score+=o.s;}else{tally[o.s]=(tally[o.s]||0)+1;}
+  idx++;
+  if(idx<DATA.questions.length){show();}else{finish();}
+}
+function finish(){
+  document.getElementById('quiz').classList.add('hide');
+  let r;
+  if(DATA.mode==='points'){r=DATA.results.find(function(x){return score<=x.max;})||DATA.results[DATA.results.length-1];}
+  else{let best=null,bn=-1;for(const k in tally){if(tally[k]>bn){bn=tally[k];best=k;}}r=DATA.results[best];}
+  document.getElementById('rname').textContent=r.name;
+  document.getElementById('rtag').textContent=r.tag;
+  document.getElementById('rdesc').textContent=r.desc;
+  document.getElementById('rtip').textContent=r.tip;
+  document.getElementById('result').classList.remove('hide');
+}
+</script>
+</body>
+</html>
